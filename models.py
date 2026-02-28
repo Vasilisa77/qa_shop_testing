@@ -6,11 +6,11 @@ class Product:
         self.quantity = quantity
 
     def check_quantity(self, quantity) -> bool:
-        # Проверяем, хватает ли товара на складе
+        """Возвращает True, если товара на складе достаточно."""
         return self.quantity >= quantity
 
     def buy(self, quantity):
-        # Если хватает — уменьшаем склад, если нет — ругаемся
+        """Осуществляет покупку товара, уменьшая его количество на складе."""
         if self.check_quantity(quantity):
             self.quantity -= quantity
         else:
@@ -21,18 +21,15 @@ class Product:
 
 class Cart:
     def __init__(self):
-        # Словарь: {Product: quantity}
         self.products: dict[Product, int] = {}
 
     def add_product(self, product: Product, buy_quantity=1):
-        # Если товар уже в корзине — увеличиваем количество, если нет — добавляем
         if product in self.products:
             self.products[product] += buy_quantity
         else:
             self.products[product] = buy_quantity
 
     def remove_product(self, product: Product, remove_quantity=None):
-        # Если remove_quantity не передан или больше, чем есть в корзине — удаляем товар совсем
         if product not in self.products:
             return
 
@@ -51,8 +48,7 @@ class Cart:
         return total
 
     def buy(self):
-        # Для каждого товара в корзине вызываем метод buy у продукта
         for product, quantity in self.products.items():
             product.buy(quantity)
-        self.clear() # После покупки очищаем корзину
-        
+        self.clear() 
+
